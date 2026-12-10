@@ -1,11 +1,11 @@
 // TalkFlow Service Worker — Network-First for HTML (ensures mic fixes arrive immediately), Cache-First for static icons
-const SW_VERSION = 'talkflow-2026.12.03-mic1';
+const SW_VERSION = 'talkflow-2026.12.10-mic2';
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const STATIC_ASSETS = [
-  '/manifest.webmanifest',
-  '/icons/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './manifest.webmanifest',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {

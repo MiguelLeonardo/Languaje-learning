@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="description" content="TalkFlow — Practica inglés hablando en voz alta con shadowing, repaso espaciado y conversaciones con IA." />
   <title>TalkFlow — Aprende Inglés Hablando</title>
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
     window.TALKFLOW_APP_BUILD = '2026.12.10-mic2';
@@ -40,7 +40,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   </script>
@@ -199,7 +199,7 @@
           <div id="account-auth-msg" class="hidden text-[11px] text-amber-300"></div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
             <span>Versión <code id="settings-app-build" class="text-slate-300">2026.12.10-mic2</code></span>
-            <a href="/privacy.html" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">Política de Privacidad</a>
+            <a href="./privacy.html" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">Política de Privacidad</a>
           </div>
         </div>
 

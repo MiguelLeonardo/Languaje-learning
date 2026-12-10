@@ -9,7 +9,11 @@ RUN pip install --no-cache-dir --prefix=/install ./backend
 FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080 \
     CONTENT_DIR=/srv/content/scenarios
-RUN useradd --create-home --uid 10001 app
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && useradd --create-home --uid 10001 app
 COPY --from=build /install /usr/local
 WORKDIR /srv
 COPY backend/app /srv/app
