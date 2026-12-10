@@ -24,3 +24,17 @@ infra/terraform/.terraform/
 *.egg-info/
 # Private local-only scenarios (Option B)
 content/private_scenarios/
+public/cv-scenarios.json
+backend/app/static/cv-scenarios.json
+# Firebase CLI cache & Android signing/service credentials (NEVER commit)
+.firebase/
+*.jks
+*.keystore
+android/android.keystore
+android/app/
+android/build/
+android/.gradle/
+*service-account*.json
+play-publisher*.json
+test-results/
+playwright-report/

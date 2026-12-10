@@ -152,10 +152,10 @@ TOPIC_MODULES: dict[str, dict[str, str]] = {
 
 PRIVATE_TOPIC_MODULES: dict[str, dict[str, str]] = {
     "cv-dhl-gsc-tl": {
-        "title_es": "CV & DHL Team Leader (Dev)",
+        "title_es": "CV",
         "title_en": "CV & DHL GSC Team Leader (Business Support)",
         "icon": "🔒",
-        "description_es": "Módulo privado de entrevista y CV para DHL GSC Team Leader (solo desarrollo local).",
+        "description_es": "Temática privada completa de tu CV (DHL GSC, Proyectos, Logística, Tech/IA y Storytelling) en niveles A1–C2.",
     },
 }
 

@@ -1,0 +1,115 @@
+name: Android TWA Release (Google Play)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Google Play track (use 'build-only' for the very first manual Play Console upload)"
+        required: true
+        default: "build-only"
+        type: choice
+        options:
+          - build-only
+          - internal
+          - alpha
+          - production
+      version_name:
+        description: "Semantic version (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify voice & security invariants before building AAB
+        run: node scripts/check-voice-invariants.mjs
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup JDK 17 (required by Bubblewrap / Android Gradle Plugin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Decode Android upload keystore from GitHub Secret
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Missing secret ANDROID_KEYSTORE_BASE64. Generate keystore once and store base64 in GitHub Secrets."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/android.keystore
+
+      - name: Stamp versionCode and versionName into twa-manifest.json
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ github.run_number }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'talkflow-upload' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "android/twa-manifest.json";
+            const m = JSON.parse(fs.readFileSync(p, "utf8"));
+            m.appVersionName = process.env.VERSION_NAME;
+            m.appVersionCode = Number(process.env.VERSION_CODE) || 1;
+            m.signingKey.alias = process.env.KEY_ALIAS;
+            fs.writeFileSync(p, JSON.stringify(m, null, 2) + "\n");
+            console.log("Stamped TWA manifest:", m.packageId, m.appVersionName, "code=" + m.appVersionCode);
+          '
+
+      - name: Configure Bubblewrap to use runner JDK & Android SDK
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          cat > "$HOME/.bubblewrap/config.json" <<EOF
+          {
+            "jdkPath": "${JAVA_HOME}",
+            "androidSdkPath": "${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          }
+          EOF
+
+      - name: Update Android project & build signed App Bundle (.aab) via Bubblewrap
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          npx --yes @bubblewrap/cli@latest update --skipVersionUpgrade
+          # Ensure RECORD_AUDIO permission is declared in AndroidManifest.xml so Chrome TWA forwards mic access cleanly
+          MANIFEST="app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.RECORD_AUDIO" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application|' "$MANIFEST"
+          fi
+          npx --yes @bubblewrap/cli@latest build --skipPwaValidation
+
+      - name: Upload signed AAB as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: talkflow-${{ inputs.version_name }}-b${{ github.run_number }}
+          path: |
+            android/app-release-bundle.aab
+            android/app-release-signed.apk
+          if-no-files-found: error
+
+      - name: Publish AAB to Google Play Console track (${{ inputs.track }})
+        if: ${{ inputs.track != 'build-only' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.talkflow.english
+          releaseFiles: android/app-release-bundle.aab
+          track: ${{ inputs.track }}
+          status: completed
+          inAppUpdatePriority: 2

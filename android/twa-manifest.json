@@ -1,0 +1,39 @@
+{
+  "packageId": "com.talkflow.english",
+  "host": "shadowing-efcab.web.app",
+  "name": "TalkFlow — English Speaking Coach",
+  "launcherName": "TalkFlow",
+  "display": "standalone",
+  "themeColor": "#0F172A",
+  "themeColorDark": "#020617",
+  "navigationColor": "#020617",
+  "navigationColorDark": "#020617",
+  "navigationDividerColor": "#1E293B",
+  "navigationDividerColorDark": "#1E293B",
+  "backgroundColor": "#020617",
+  "enableNotifications": false,
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://shadowing-efcab.web.app/icons/icon-512.png",
+  "maskableIconUrl": "https://shadowing-efcab.web.app/icons/icon-512-maskable.png",
+  "splashScreenFadeOutDuration": 250,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "talkflow-upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://shadowing-efcab.web.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://shadowing-efcab.web.app/",
+  "minSdkVersion": 23,
+  "orientation": "portrait"
+}

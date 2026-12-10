@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="52%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="micGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#c7d2fe" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a5b4fc" />
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed background for Android adaptive / maskable safe-zone cropping -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="#4f46e5" fill-opacity="0.18" />
+
+  <!-- Symmetrical sound-wave arcs inside safe zone -->
+  <path d="M 156 206 A 78 78 0 0 0 156 306" fill="none" stroke="url(#waveGrad)" stroke-width="14" stroke-linecap="round" opacity="0.92" />
+  <path d="M 122 178 A 118 118 0 0 0 122 334" fill="none" stroke="url(#waveGrad)" stroke-width="12" stroke-linecap="round" opacity="0.52" />
+  <path d="M 356 206 A 78 78 0 0 1 356 306" fill="none" stroke="url(#waveGrad)" stroke-width="14" stroke-linecap="round" opacity="0.92" />
+  <path d="M 390 178 A 118 118 0 0 1 390 334" fill="none" stroke="url(#waveGrad)" stroke-width="12" stroke-linecap="round" opacity="0.52" />
+
+  <!-- Minimal glowing microphone emblem -->
+  <rect x="214" y="136" width="84" height="148" rx="42" fill="url(#micGrad)" />
+  <path d="M 182 248 A 74 74 0 0 0 330 248" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+  <line x1="256" y1="322" x2="256" y2="366" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+  <line x1="214" y1="366" x2="298" y2="366" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+</svg>

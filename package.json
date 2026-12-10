@@ -1,13 +1,18 @@
 {
   "name": "speakflow-shadowing",
-  "version": "1.0.0",
-  "description": "SpeakFlow — Speaking-First English Coach connected to Firebase project shadowing-efcab (shadowing) and template conexion-key",
+  "version": "1.1.0",
+  "description": "TalkFlow / SpeakFlow — Speaking-First English Coach connected to Firebase project shadowing-efcab (PWA + Android TWA)",
   "type": "module",
   "private": true,
   "scripts": {
+    "sync:frontend": "node scripts/sync-frontend.mjs",
+    "check:voice": "node scripts/check-voice-invariants.mjs && node scripts/test-voice-runtime.mjs",
+    "test:voice": "node scripts/test-voice-runtime.mjs",
+    "test:e2e": "npx playwright test tests/e2e/mic-mobile.spec.mjs",
     "firebase:verify": "node scripts/verify-firebase-npm.mjs",
     "conexion:test": "node scripts/test-conexion-key.mjs",
-    "deploy:firebase": "firebase deploy --only hosting --project shadowing-efcab",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project shadowing-efcab",
+    "deploy:firebase": "npm run sync:frontend && npm run check:voice && firebase deploy --only hosting,firestore:rules --project shadowing-efcab",
     "rea:analyze": "./tools/rea/node_modules/.bin/rea analyze-javascript-application public --json"
   },
   "dependencies": {
