@@ -64440,6 +64440,7 @@
       singleWordInitialWaitMs: 10000,
       singleWordMaxMs: 15000,
     };
+    if (typeof window !== 'undefined') window.MicPolicy = MicPolicy;
 
     // Circular telemetry buffer persisted in localStorage + optional Sentry reporting (no audio/PII)
     const MicTelemetry = {

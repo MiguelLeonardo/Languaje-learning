@@ -204,8 +204,9 @@ async function openFirstExercise(page, baseUrl) {
   // Enter first available scenario exercise directly
   await page.evaluate(async () => {
     if (typeof loadScenarios === 'function') await loadScenarios();
-    if (state.scenarios && state.scenarios.length > 0 && typeof openScenario === 'function') {
-      await openScenario(state.scenarios[0].id);
+    if (state.scenarios && state.scenarios.length > 0) {
+      if (typeof startLesson === 'function') await startLesson(state.scenarios[0].id);
+      else if (typeof openScenario === 'function') await openScenario(state.scenarios[0].id);
     }
     const origSubmit = window.submitAttempt;
     window.submitAttempt = async (exId, transcript, cardId) => {
