@@ -155,7 +155,10 @@ PRIVATE_TOPIC_MODULES: dict[str, dict[str, str]] = {
         "title_es": "CV",
         "title_en": "CV & DHL GSC Team Leader (Business Support)",
         "icon": "🔒",
-        "description_es": "Temática privada completa de tu CV (DHL GSC, Proyectos, Logística, Tech/IA y Storytelling) en niveles A1–C2.",
+        "description_es": (
+            "Temática privada completa de tu CV "
+            "(DHL GSC, Proyectos, Logística, Tech/IA y Storytelling) en niveles A1–C2."
+        ),
     },
 }
 
