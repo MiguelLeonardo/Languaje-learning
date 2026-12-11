@@ -1,18 +1,19 @@
 # syntax=docker/dockerfile:1
-FROM python:3.11-slim AS build
+FROM python:3.12-slim AS build
 WORKDIR /src
 RUN pip install --no-cache-dir --upgrade pip
 COPY backend/pyproject.toml backend/
 COPY backend/app backend/app
 RUN pip install --no-cache-dir --prefix=/install ./backend
 
-FROM python:3.11-slim
+FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080 \
     CONTENT_DIR=/srv/content/scenarios
 RUN apt-get update \
-    && apt-get upgrade -y --no-install-recommends \
+    && apt-get dist-upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir --upgrade pip \
+    && rm -rf /usr/local/lib/python3.12/ensurepip \
     && useradd --create-home --uid 10001 app
 COPY --from=build /install /usr/local
 WORKDIR /srv
