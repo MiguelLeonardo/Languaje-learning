@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
-    window.TALKFLOW_APP_BUILD = '2026.12.10-ui2';
+    window.TALKFLOW_APP_BUILD = '2026.12.10-ui3';
     // Optional public Sentry DSN & App Check reCAPTCHA v3 site key (configured in Phase D)
     window.TALKFLOW_SENTRY_DSN = window.TALKFLOW_SENTRY_DSN || '';
     window.TALKFLOW_APP_CHECK_SITE_KEY = window.TALKFLOW_APP_CHECK_SITE_KEY || '';
@@ -49,26 +49,32 @@
   </script>
   <style>
     :root {
-      --tf-canvas: #08172b;
-      --tf-surface: #0e2240;
-      --tf-surface-raised: #153056;
-      --tf-surface-hover: #1b3d6d;
-      --tf-border: rgba(116, 185, 240, 0.18);
-      --tf-border-strong: rgba(116, 185, 240, 0.34);
-      --tf-royal: #1b5fb0;
-      --tf-royal-hover: #2270cc;
-      --tf-sky: #74b9f0;
-      --tf-sky-soft: #b8dcfa;
-      --tf-ink: #f2f8ff;
-      --tf-ink-muted: #9bc0e4;
-      --tf-ink-subtle: #6e99c4;
-      --tf-green: #3f9d6b;
-      --tf-green-soft: #6fd19c;
-      --tf-crimson: #c72b52;
-      --tf-crimson-soft: #f27996;
-      --tf-plaque: #e8f4fe;
-      --tf-plaque-ink: #183a68;
-      --tf-shadow: 0 10px 28px -10px rgba(3, 10, 24, 0.65);
+      /* Lighter, sober TalkFlow Blue surface ramp derived from the logo */
+      --tf-canvas: #102847;
+      --tf-surface: #16365e;
+      --tf-surface-raised: #1f487a;
+      --tf-surface-hover: #275791;
+      --tf-border: rgba(148, 206, 252, 0.24);
+      --tf-border-strong: rgba(148, 206, 252, 0.46);
+
+      /* Strong, vibrant logo contrast anchors */
+      --tf-royal: #247ce8;
+      --tf-royal-deep: #165bb8;
+      --tf-royal-hover: #318cf7;
+      --tf-sky: #63c5ff;
+      --tf-sky-soft: #cbe4fc;
+      --tf-ink: #ffffff;
+      --tf-ink-muted: #c2def9;
+      --tf-ink-subtle: #92bce5;
+      --tf-green: #22b86b;
+      --tf-green-deep: #189957;
+      --tf-green-soft: #7ff4b8;
+      --tf-crimson: #e82552;
+      --tf-crimson-deep: #c8143e;
+      --tf-crimson-soft: #ff9db3;
+      --tf-plaque: #e4f3ff;
+      --tf-plaque-ink: #0f294a;
+      --tf-shadow: 0 10px 28px -10px rgba(4, 15, 34, 0.55);
     }
 
     html {
@@ -79,8 +85,8 @@
     }
 
     body {
-      background: radial-gradient(1200px 680px at 85% -10%, rgba(27, 95, 176, 0.26), transparent 62%),
-                  radial-gradient(900px 540px at 10% 100%, rgba(63, 157, 107, 0.10), transparent 58%),
+      background: radial-gradient(1100px 620px at 85% -8%, rgba(36, 124, 232, 0.30), transparent 62%),
+                  radial-gradient(820px 500px at 8% 100%, rgba(34, 184, 107, 0.14), transparent 58%),
                   var(--tf-canvas);
       color: var(--tf-ink);
       caret-color: var(--tf-sky);
@@ -91,7 +97,7 @@
     }
 
     ::selection {
-      background: rgba(116, 185, 240, 0.32);
+      background: rgba(99, 197, 255, 0.36);
       color: #ffffff;
     }
 
@@ -102,8 +108,8 @@
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--tf-canvas); }
-    ::-webkit-scrollbar-thumb { background: rgba(116, 185, 240, 0.24); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(116, 185, 240, 0.42); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 206, 252, 0.30); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 206, 252, 0.52); }
 
     .tabular-nums, #stat-score, #stat-due, #setup-count-pill, #scenario-count-badge {
       font-variant-numeric: tabular-nums;
@@ -115,27 +121,30 @@
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.85;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* Brand surface & token harmonization across dynamically rendered views */
+    /* Lighter, sober TalkFlow Blue surface overrides */
     .bg-slate-950 { background-color: var(--tf-canvas) !important; }
-    .bg-slate-950\/90 { background-color: rgba(8, 23, 43, 0.92) !important; }
-    .bg-slate-950\/85 { background-color: rgba(8, 23, 43, 0.88) !important; }
-    .bg-slate-950\/80 { background-color: rgba(8, 23, 43, 0.82) !important; }
-    .bg-slate-950\/75 { background-color: rgba(8, 23, 43, 0.78) !important; }
-    .bg-slate-950\/70 { background-color: rgba(11, 28, 52, 0.78) !important; }
-    .bg-slate-950\/60 { background-color: rgba(11, 28, 52, 0.68) !important; }
-    .bg-slate-950\/50 { background-color: rgba(11, 28, 52, 0.56) !important; }
+    .bg-slate-950\/95 { background-color: rgba(16, 40, 71, 0.96) !important; }
+    .bg-slate-950\/90 { background-color: rgba(16, 40, 71, 0.92) !important; }
+    .bg-slate-950\/85 { background-color: rgba(16, 40, 71, 0.88) !important; }
+    .bg-slate-950\/80 { background-color: rgba(16, 40, 71, 0.84) !important; }
+    .bg-slate-950\/75 { background-color: rgba(16, 40, 71, 0.80) !important; }
+    .bg-slate-950\/70 { background-color: rgba(18, 46, 82, 0.78) !important; }
+    .bg-slate-950\/60 { background-color: rgba(18, 46, 82, 0.70) !important; }
+    .bg-slate-950\/50 { background-color: rgba(18, 46, 82, 0.60) !important; }
 
     .bg-slate-900 { background-color: var(--tf-surface) !important; }
-    .bg-slate-900\/80 { background-color: rgba(14, 34, 64, 0.88) !important; }
-    .bg-slate-900\/70 { background-color: rgba(14, 34, 64, 0.82) !important; }
-    .bg-slate-900\/60 { background-color: rgba(14, 34, 64, 0.74) !important; }
+    .bg-slate-900\/95 { background-color: rgba(22, 54, 94, 0.96) !important; }
+    .bg-slate-900\/90 { background-color: rgba(22, 54, 94, 0.92) !important; }
+    .bg-slate-900\/80 { background-color: rgba(22, 54, 94, 0.88) !important; }
+    .bg-slate-900\/70 { background-color: rgba(22, 54, 94, 0.82) !important; }
+    .bg-slate-900\/60 { background-color: rgba(22, 54, 94, 0.76) !important; }
     .bg-slate-800 { background-color: var(--tf-surface-raised) !important; }
-    .bg-slate-800\/80 { background-color: rgba(21, 48, 86, 0.86) !important; }
+    .bg-slate-800\/80 { background-color: rgba(31, 72, 122, 0.88) !important; }
     .hover\:bg-slate-800:hover { background-color: var(--tf-surface-raised) !important; }
     .hover\:bg-slate-700:hover { background-color: var(--tf-surface-hover) !important; }
 
@@ -148,83 +157,114 @@
       border-color: var(--tf-border) !important;
     }
 
-    /* Replace generic gray text with blue-tinted secondary inks */
+    /* Crisp blue-tinted text inks (zero flat gray) */
     .text-slate-100 { color: var(--tf-ink) !important; }
-    .text-slate-200 { color: #dbeeff !important; }
-    .text-slate-300 { color: #bad7f5 !important; }
+    .text-slate-200 { color: #e8f4ff !important; }
+    .text-slate-300 { color: #d0e7fc !important; }
     .text-slate-400 { color: var(--tf-ink-muted) !important; }
     .text-slate-500 { color: var(--tf-ink-subtle) !important; }
 
-    /* Replace generic AI indigo/violet with TalkFlow Royal Blue + Sky */
-    .bg-indigo-600, .bg-violet-600 { background-color: var(--tf-royal) !important; }
-    .hover\:bg-indigo-500:hover, .hover\:bg-violet-500:hover { background-color: var(--tf-royal-hover) !important; }
-    .bg-indigo-600\/20, .bg-violet-600\/20 { background-color: rgba(27, 95, 176, 0.24) !important; }
-    .hover\:bg-indigo-600\/30:hover, .hover\:bg-violet-600\/30:hover { background-color: rgba(27, 95, 176, 0.38) !important; }
-    .bg-indigo-500\/20, .bg-indigo-500\/15, .bg-indigo-500\/10, .bg-violet-500\/15 {
-      background-color: rgba(116, 185, 240, 0.16) !important;
+    /* 100% Elimination of ALL indigo / violet / purple / fuchsia classes -> TalkFlow Royal & Sky Blue */
+    .bg-indigo-600, .bg-violet-600 {
+      background: linear-gradient(180deg, var(--tf-royal) 0%, var(--tf-royal-deep) 100%) !important;
     }
-    .border-indigo-500\/40, .border-indigo-500\/30, .border-indigo-500\/25, .border-indigo-400,
-    .border-violet-500\/40, .border-violet-500\/35 {
+    .hover\:bg-indigo-500:hover, .hover\:bg-violet-500:hover {
+      background: linear-gradient(180deg, var(--tf-royal-hover) 0%, var(--tf-royal) 100%) !important;
+    }
+    .bg-indigo-500, .bg-violet-500 {
+      background: linear-gradient(90deg, var(--tf-royal) 0%, var(--tf-sky) 100%) !important;
+    }
+    .bg-indigo-600\/25, .bg-indigo-600\/20, .bg-violet-600\/20, .bg-indigo-500\/30, .bg-violet-500\/20 {
+      background-color: rgba(36, 124, 232, 0.28) !important;
+    }
+    .hover\:bg-indigo-600\/35:hover, .hover\:bg-indigo-600\/30:hover, .hover\:bg-violet-600\/30:hover {
+      background-color: rgba(36, 124, 232, 0.42) !important;
+    }
+    .bg-indigo-500\/20, .bg-indigo-500\/15, .bg-indigo-500\/10, .bg-violet-500\/15,
+    .peer:checked ~ .peer-checked\:bg-indigo-500\/15 {
+      background-color: rgba(99, 197, 255, 0.20) !important;
+    }
+    .border-indigo-500\/70, .border-indigo-500\/60, .border-indigo-500\/40, .border-indigo-500\/30, .border-indigo-500\/25,
+    .border-indigo-400, .border-indigo-400\/70, .border-indigo-400\/50, .border-indigo-400\/40,
+    .border-violet-500\/40, .border-violet-500\/35,
+    .hover\:border-indigo-400\/60:hover, .hover\:border-indigo-500\/50:hover,
+    .focus\:border-indigo-500:focus, .focus\:border-violet-500:focus,
+    .peer:checked ~ .peer-checked\:border-indigo-400 {
       border-color: var(--tf-border-strong) !important;
     }
-    .text-indigo-200, .text-violet-200 { color: #d6ecff !important; }
-    .text-indigo-300, .text-violet-300 { color: var(--tf-sky) !important; }
+    .ring-indigo-500\/50 { --tw-ring-color: rgba(99, 197, 255, 0.50) !important; }
+    .text-indigo-200, .text-violet-200 { color: #e4f3ff !important; }
+    .text-indigo-300, .text-indigo-300\/80, .text-violet-300, .hover\:text-indigo-300:hover { color: var(--tf-sky) !important; }
     .text-indigo-400 { color: var(--tf-sky) !important; }
-    .from-indigo-600, .from-violet-600 { --tw-gradient-from: #1b5fb0 !important; --tw-gradient-to: #164d91 !important; }
-    .to-violet-600, .to-indigo-600 { --tw-gradient-to: #164d91 !important; }
-    .hover\:from-indigo-500:hover, .hover\:from-violet-500:hover { --tw-gradient-from: #2270cc !important; }
-    .hover\:to-violet-500:hover, .hover\:to-indigo-500:hover { --tw-gradient-to: #1b5fb0 !important; }
-    .shadow-indigo-600\/30, .shadow-indigo-600\/25 { box-shadow: var(--tf-shadow) !important; }
+    .from-indigo-600, .from-violet-600 { --tw-gradient-from: var(--tf-royal) !important; --tw-gradient-to: var(--tf-royal-deep) !important; }
+    .to-violet-600, .to-indigo-600 { --tw-gradient-to: var(--tf-royal-deep) !important; }
+    .hover\:from-indigo-500:hover, .hover\:from-violet-500:hover { --tw-gradient-from: var(--tf-royal-hover) !important; }
+    .hover\:to-violet-500:hover, .hover\:to-indigo-500:hover { --tw-gradient-to: var(--tf-royal) !important; }
+    .shadow-indigo-600\/30, .shadow-indigo-600\/25, .hover\:shadow-indigo-500\/10:hover { box-shadow: 0 8px 22px -6px rgba(22, 91, 184, 0.48) !important; }
 
-    /* Strict Logo-Only Palette Harmonization (Macaw Green, Macaw Crimson, Royal/Sky Navy) */
-    .bg-emerald-600, .bg-emerald-500, .bg-teal-600, .bg-teal-500 { background-color: var(--tf-green) !important; }
-    .hover\:bg-emerald-500:hover { background-color: #49b079 !important; }
-    .bg-emerald-600\/20, .bg-emerald-500\/20, .bg-emerald-500\/15, .bg-emerald-500\/10, .bg-emerald-950\/40 {
-      background-color: rgba(63, 157, 107, 0.16) !important;
+    /* Purple / Fuchsia -> Bright Sky Plaque / Surface Raised */
+    .bg-purple-600, .bg-fuchsia-600 { background-color: var(--tf-plaque) !important; color: var(--tf-plaque-ink) !important; }
+    .hover\:bg-purple-500:hover, .hover\:bg-fuchsia-500:hover { background-color: #ffffff !important; }
+    .bg-purple-500\/15, .bg-purple-500\/20 { background-color: rgba(99, 197, 255, 0.18) !important; }
+    .border-purple-500\/30, .border-purple-500\/40 { border-color: var(--tf-border-strong) !important; }
+    .text-purple-300, .text-purple-200 { color: var(--tf-sky-soft) !important; }
+
+    /* Vibrant Macaw Leaf Green */
+    .bg-emerald-600, .bg-emerald-500, .bg-teal-600, .bg-teal-500 {
+      background: linear-gradient(180deg, var(--tf-green) 0%, var(--tf-green-deep) 100%) !important;
     }
-    .border-emerald-500\/40, .border-emerald-500\/35, .border-emerald-500\/30, .border-emerald-400, .border-teal-500\/40 {
-      border-color: rgba(111, 209, 156, 0.38) !important;
+    .hover\:bg-emerald-500:hover {
+      background: linear-gradient(180deg, #2bd07c 0%, var(--tf-green) 100%) !important;
+    }
+    .bg-emerald-600\/20, .bg-emerald-500\/25, .bg-emerald-500\/20, .bg-emerald-500\/15, .bg-emerald-500\/10, .bg-emerald-950\/40 {
+      background-color: rgba(34, 184, 107, 0.18) !important;
+    }
+    .border-emerald-500\/40, .border-emerald-500\/35, .border-emerald-500\/30, .border-emerald-400, .border-emerald-400\/80, .border-teal-500\/40 {
+      border-color: rgba(127, 244, 184, 0.45) !important;
     }
     .text-emerald-400, .text-emerald-300, .text-emerald-200 { color: var(--tf-green-soft) !important; }
     .to-teal-500, .hover\:to-teal-400:hover { --tw-gradient-to: var(--tf-green) !important; }
 
-    /* Unify rose & pink strictly to Macaw Crimson (#a81f44 / #c22852) */
-    .bg-rose-600, .bg-rose-500, .bg-pink-600 { background-color: #a81f44 !important; }
-    .hover\:bg-rose-500:hover, .hover\:bg-pink-500:hover { background-color: #c22852 !important; }
-    .bg-rose-500\/20, .bg-rose-500\/15, .bg-rose-500\/10 { background-color: rgba(155, 27, 62, 0.16) !important; }
-    .border-rose-500\/40, .border-rose-500\/30, .border-rose-400 { border-color: rgba(242, 121, 150, 0.40) !important; }
-    .text-rose-400, .text-rose-300, .text-rose-200 { color: #f5a3b8 !important; }
+    /* Vibrant Macaw Crimson (strong red-crimson contrast anchor, zero neon pink) */
+    .bg-rose-600, .bg-rose-500, .bg-pink-600 {
+      background: linear-gradient(180deg, var(--tf-crimson) 0%, var(--tf-crimson-deep) 100%) !important;
+    }
+    .hover\:bg-rose-500:hover, .hover\:bg-pink-500:hover {
+      background: linear-gradient(180deg, #f5315e 0%, var(--tf-crimson) 100%) !important;
+    }
+    .bg-rose-500\/25, .bg-rose-500\/20, .bg-rose-500\/15, .bg-rose-500\/10 { background-color: rgba(232, 37, 82, 0.18) !important; }
+    .border-rose-500\/40, .border-rose-500\/30, .border-rose-400, .border-rose-400\/80, .border-rose-400\/75 {
+      border-color: rgba(255, 157, 179, 0.48) !important;
+    }
+    .text-rose-400, .text-rose-300, .text-rose-200 { color: var(--tf-crimson-soft) !important; }
     .from-rose-600, .from-rose-600\/90, .to-pink-600, .to-pink-600\/90 {
-      --tw-gradient-from: #a81f44 !important;
-      --tw-gradient-to: #92183a !important;
+      --tw-gradient-from: var(--tf-crimson) !important;
+      --tw-gradient-to: var(--tf-crimson-deep) !important;
     }
     .hover\:from-rose-500:hover, .hover\:to-pink-500:hover {
-      --tw-gradient-from: #c22852 !important;
-      --tw-gradient-to: #a81f44 !important;
+      --tw-gradient-from: #f5315e !important;
+      --tw-gradient-to: var(--tf-crimson) !important;
     }
-    .shadow-rose-600\/20, .shadow-amber-500\/10 { box-shadow: var(--tf-shadow) !important; }
+    .shadow-rose-600\/30, .shadow-rose-600\/20 { box-shadow: 0 10px 26px -6px rgba(232, 37, 82, 0.50) !important; }
 
-    /* Eliminate stray purple/fuchsia -> Navy Raised + Sky Blue */
-    .bg-purple-600, .bg-fuchsia-600 { background-color: var(--tf-surface-raised) !important; border: 1px solid rgba(116, 185, 240, 0.38) !important; }
-    .hover\:bg-purple-500:hover, .hover\:bg-fuchsia-500:hover { background-color: var(--tf-surface-hover) !important; }
-    .bg-purple-500\/15, .bg-purple-500\/20 { background-color: rgba(116, 185, 240, 0.14) !important; }
-    .border-purple-500\/30, .border-purple-500\/40 { border-color: var(--tf-border-strong) !important; }
-    .text-purple-300, .text-purple-200 { color: var(--tf-sky-soft) !important; }
-
-    /* Eliminate stray amber/yellow/orange -> Subtle Macaw Crimson / Sky Navy tones */
-    .bg-amber-950\/40, .bg-amber-950\/25, .bg-amber-950\/20 { background-color: rgba(155, 27, 62, 0.13) !important; }
-    .bg-amber-500\/25, .bg-amber-500\/20, .bg-amber-500\/15, .bg-amber-500\/10 { background-color: rgba(116, 185, 240, 0.12) !important; }
-    .hover\:bg-amber-500\/30:hover, .hover\:bg-amber-500\/25:hover { background-color: rgba(116, 185, 240, 0.22) !important; }
-    .bg-amber-400, .bg-amber-500, .bg-orange-500 { background-color: #a81f44 !important; color: #ffffff !important; }
-    .from-amber-500, .to-orange-500 { --tw-gradient-from: #a81f44 !important; --tw-gradient-to: #92183a !important; }
-    .hover\:from-amber-400:hover, .hover\:to-orange-400:hover { --tw-gradient-from: #c22852 !important; --tw-gradient-to: #a81f44 !important; }
+    /* Eliminate stray amber / yellow / orange -> Sky / Crimson logo tones */
+    .bg-amber-950\/40, .bg-amber-950\/25, .bg-amber-950\/20 { background-color: rgba(232, 37, 82, 0.14) !important; }
+    .bg-amber-500\/25, .bg-amber-500\/20, .bg-amber-500\/15, .bg-amber-500\/10 { background-color: rgba(99, 197, 255, 0.16) !important; }
+    .hover\:bg-amber-500\/30:hover, .hover\:bg-amber-500\/25:hover { background-color: rgba(99, 197, 255, 0.28) !important; }
+    .bg-amber-400, .bg-amber-500, .bg-orange-500 {
+      background: linear-gradient(180deg, var(--tf-crimson) 0%, var(--tf-crimson-deep) 100%) !important;
+      color: #ffffff !important;
+    }
+    .from-amber-500, .to-orange-500 { --tw-gradient-from: var(--tf-crimson) !important; --tw-gradient-to: var(--tf-crimson-deep) !important; }
+    .hover\:from-amber-400:hover, .hover\:to-orange-400:hover { --tw-gradient-from: #f5315e !important; --tw-gradient-to: var(--tf-crimson) !important; }
     .border-amber-500\/50, .border-amber-500\/40, .border-amber-500\/35, .border-amber-500\/30,
     .border-amber-400, .border-amber-400\/80, .border-amber-400\/70, .border-amber-400\/50, .border-amber-400\/40, .border-amber-400\/35,
     .hover\:border-amber-500\/40:hover {
-      border-color: rgba(116, 185, 240, 0.30) !important;
+      border-color: rgba(148, 206, 252, 0.42) !important;
     }
     .text-amber-400, .text-amber-300, .text-amber-200, .text-amber-300\/75 { color: var(--tf-sky-soft) !important; }
-    .ring-amber-400\/30, .ring-amber-400\/20, .ring-amber-500\/40 { --tw-ring-color: rgba(116, 185, 240, 0.32) !important; }
+    .ring-amber-400\/30, .ring-amber-400\/20, .ring-amber-500\/40 { --tw-ring-color: rgba(99, 197, 255, 0.40) !important; }
+    .shadow-amber-500\/10 { box-shadow: var(--tf-shadow) !important; }
 
     .tf-card {
       background: var(--tf-surface);
@@ -232,65 +272,96 @@
       box-shadow: var(--tf-shadow);
     }
 
-    /* Interactive Button Hierarchy */
+    /* 3 Distinct Interactive Button Tiers + Strong Record CTA */
     .tf-btn-primary {
-      background-color: var(--tf-royal);
+      background: linear-gradient(180deg, var(--tf-royal) 0%, var(--tf-royal-deep) 100%);
       color: #ffffff;
-      border: 1px solid rgba(116, 185, 240, 0.38);
-      box-shadow: 0 8px 20px -8px rgba(10, 32, 68, 0.75);
-      transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
+      border: 1px solid rgba(148, 206, 252, 0.45);
+      box-shadow: 0 8px 22px -6px rgba(22, 91, 184, 0.52);
+      transition: filter 150ms ease, transform 130ms ease, border-color 150ms ease;
     }
-    .tf-btn-primary:hover {
-      background-color: var(--tf-royal-hover);
-      border-color: rgba(184, 220, 250, 0.58);
+    .tf-btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      border-color: rgba(228, 243, 255, 0.72);
     }
-    .tf-btn-primary:active { transform: translateY(1px); }
+    .tf-btn-primary:active:not(:disabled) { transform: translateY(1px); }
 
-    .tf-btn-secondary {
+    /* High-contrast Cloud/Sky Plaque button for "Escuchar mi pronunciación" / "Mi voz" */
+    .tf-btn-voice {
+      background-color: var(--tf-plaque);
+      color: var(--tf-plaque-ink);
+      border: 1px solid #74c4ff;
+      box-shadow: 0 6px 18px -6px rgba(6, 20, 44, 0.55);
+      transition: background-color 150ms ease, transform 130ms ease;
+    }
+    .tf-btn-voice:hover:not(:disabled) {
+      background-color: #ffffff;
+    }
+    .tf-btn-voice:active:not(:disabled) { transform: translateY(1px); }
+
+    /* Subtle outline utility button for modifiers (0.65x, Translate) */
+    .tf-btn-ghost, .tf-btn-secondary {
+      background-color: rgba(16, 40, 71, 0.62);
+      color: var(--tf-sky-soft);
+      border: 1px solid rgba(148, 206, 252, 0.36);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .tf-btn-ghost:hover:not(:disabled), .tf-btn-secondary:hover:not(:disabled) {
       background-color: var(--tf-surface-raised);
-      color: var(--tf-plaque);
-      border: 1px solid rgba(116, 185, 240, 0.34);
-      transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
-    }
-    .tf-btn-secondary:hover:not(:disabled) {
-      background-color: var(--tf-surface-hover);
-      border-color: rgba(184, 220, 250, 0.55);
-    }
-    .tf-btn-secondary:active:not(:disabled) { transform: translateY(1px); }
-
-    .tf-btn-record {
-      background-color: #a81f44;
       color: #ffffff;
-      border: 1px solid rgba(242, 121, 150, 0.42);
-      box-shadow: 0 8px 20px -8px rgba(80, 12, 32, 0.7);
-      transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
+      border-color: rgba(148, 206, 252, 0.62);
+    }
+
+    /* Vibrant Macaw Crimson CTA for all voice recording buttons */
+    .tf-btn-record {
+      background: linear-gradient(180deg, var(--tf-crimson) 0%, var(--tf-crimson-deep) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 185, 200, 0.42);
+      box-shadow: 0 10px 26px -6px rgba(232, 37, 82, 0.52);
+      transition: filter 150ms ease, transform 130ms ease, box-shadow 150ms ease;
     }
     .tf-btn-record:hover:not(:disabled) {
-      background-color: #c22852;
-      border-color: rgba(245, 163, 184, 0.62);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px -6px rgba(232, 37, 82, 0.65);
     }
     .tf-btn-record:active:not(:disabled) { transform: translateY(1px); }
 
+    /* High-contrast Logo-Plaque highlight for key target expressions ("go ahead", "signal problem") */
+    .tf-keyword-plaque {
+      background-color: var(--tf-plaque) !important;
+      color: var(--tf-plaque-ink) !important;
+      border: 1px solid #74c4ff !important;
+      border-bottom: 3px solid #3ca6f5 !important;
+      box-shadow: 0 4px 12px -4px rgba(5, 18, 40, 0.5);
+      border-radius: 0.65rem;
+      padding: 0.08em 0.42em;
+      font-weight: 800;
+    }
+    .tf-keyword-plaque:hover {
+      background-color: #ffffff !important;
+      color: #091d38 !important;
+    }
+
     /* Non-interactive informational surfaces (clearly distinct from buttons) */
     .tf-panel-alert {
-      background: linear-gradient(180deg, rgba(155, 27, 62, 0.14), rgba(14, 34, 64, 0.88));
-      border: 1px solid rgba(242, 121, 150, 0.32);
+      background: linear-gradient(180deg, rgba(232, 37, 82, 0.16), rgba(22, 54, 94, 0.92));
+      border: 1px solid rgba(255, 157, 179, 0.38);
     }
     .tf-badge-alert {
-      background-color: rgba(155, 27, 62, 0.18);
-      border: 1px solid rgba(242, 121, 150, 0.34);
-      color: #f5a3b8;
+      background-color: rgba(232, 37, 82, 0.20);
+      border: 1px solid rgba(255, 157, 179, 0.42);
+      color: #ffc2d0;
     }
     .tf-badge-muted {
-      background-color: rgba(8, 23, 43, 0.72);
+      background-color: rgba(16, 40, 71, 0.72);
       border: 1px solid var(--tf-border);
       color: var(--tf-ink-muted);
     }
 
     @keyframes pulse-ring {
-      0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199, 43, 82, 0.65); }
-      70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(199, 43, 82, 0); }
-      100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199, 43, 82, 0); }
+      0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(232, 37, 82, 0.72); }
+      70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(232, 37, 82, 0); }
+      100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(232, 37, 82, 0); }
     }
     .recording-pulse { animation: pulse-ring 1.5s infinite; }
 
@@ -299,13 +370,13 @@
       padding: 1px 5px;
       margin: 0 1px;
       border-radius: 6px;
-      border-bottom: 1.5px dashed rgba(116, 185, 240, 0.58);
+      border-bottom: 1.5px dashed rgba(148, 206, 252, 0.58);
       text-underline-offset: 4px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
     .tap-word:hover {
-      background: rgba(116, 185, 240, 0.20);
+      background: rgba(99, 197, 255, 0.24);
       color: #ffffff;
       border-bottom-color: var(--tf-sky);
       transform: translateY(-1px);
@@ -440,7 +511,7 @@
           </div>
           <div id="account-auth-msg" class="hidden text-[11px] text-amber-300"></div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-            <span>Versión <code id="settings-app-build" class="text-slate-300">2026.12.10-ui2</code></span>
+            <span>Versión <code id="settings-app-build" class="text-slate-300">2026.12.10-ui3</code></span>
             <a href="./privacy.html" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">Política de Privacidad</a>
           </div>
         </div>
@@ -65277,7 +65348,7 @@
         }
         const tokEsc = escapeJs(clean);
         const idiomClass = isIdiomTok
-          ? ' bg-amber-500/20 text-amber-200 border-b-2 border-amber-400 px-1.5 py-0.5 rounded-lg font-extrabold shadow-xs'
+          ? ' tf-keyword-plaque'
           : '';
         const titleAttr = isIdiomTok
           ? `Key expression: '${clean}'`
@@ -67723,21 +67794,23 @@
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               ${allowListenBeforeEval ? `
-                <button onclick="speakText('${fullEsc}')" class="px-4 py-2 text-xs sm:text-sm rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold transition flex items-center gap-1.5">
-                  <span>🔊</span><span>${state.lastEvaluation ? 'Model' : 'Listen'}</span>
+                <button onclick="speakText('${fullEsc}')" class="px-4 py-2 text-xs sm:text-sm rounded-xl tf-btn-primary font-bold flex items-center gap-1.5">
+                  <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>${state.lastEvaluation ? 'Model' : 'Listen'}</span>
                 </button>
-                <button onclick="speakText('${fullEsc}', 0.65)" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 font-semibold transition flex items-center gap-1.5" title="Slow playback (0.65x)">
-                  <span>🐢</span><span>0.65x</span>
+                <button onclick="speakText('${fullEsc}', 0.65)" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl tf-btn-ghost font-semibold flex items-center gap-1.5" title="Slow playback (0.65x)">
+                  <span>0.65x</span>
                 </button>
               ` : ''}
               ${(isFreeSlotStage && state.lastEvaluation) ? `
-                <button id="btn-play-user-audio" onclick="togglePlayUserAudio()" ${state.lastUserAudioUrl ? '' : 'disabled'} title="${state.lastUserAudioUrl ? 'Escuchar grabación real de tu voz' : 'Sin grabación local disponible en modo sin conexión'}" class="px-4 py-2 text-xs sm:text-sm rounded-xl bg-indigo-600/25 hover:bg-indigo-600/35 border border-indigo-400/50 text-indigo-200 font-semibold transition flex items-center gap-1.5 ${state.lastUserAudioUrl ? '' : 'opacity-45 cursor-not-allowed'}">
-                  <span id="user-audio-icon">🎧</span><span id="user-audio-label">My voice</span>
+                <button id="btn-play-user-audio" onclick="togglePlayUserAudio()" ${state.lastUserAudioUrl ? '' : 'disabled'} title="${state.lastUserAudioUrl ? 'Escuchar grabación real de tu voz' : 'Sin grabación local disponible en modo sin conexión'}" class="px-4 py-2 text-xs sm:text-sm rounded-xl tf-btn-voice font-bold flex items-center gap-1.5 ${state.lastUserAudioUrl ? '' : 'opacity-45 cursor-not-allowed'}">
+                  <span id="user-audio-icon" class="inline-flex"><svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span id="user-audio-label">My voice</span>
                 </button>
               ` : ''}
               ${ex.type === 'shadowing' ? `
-                <button onclick="openTranslateOverlay('${fullEsc}', '${fullEsc}', '${scenEsc}', '${phrEsc}')" class="px-4 py-2 text-xs sm:text-sm rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-indigo-300 font-semibold transition flex items-center gap-1.5">
-                  <span>🌐</span><span>Translate</span>
+                <button onclick="openTranslateOverlay('${fullEsc}', '${fullEsc}', '${scenEsc}', '${phrEsc}')" class="px-4 py-2 text-xs sm:text-sm rounded-xl tf-btn-ghost font-semibold flex items-center gap-1.5">
+                  <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>Translate</span>
                 </button>
               ` : ''}
             </div>
@@ -68410,7 +68483,7 @@
       if (expectedFocus) {
         const escapedExpr = expectedFocus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const re = new RegExp(`(${escapedExpr})`, 'gi');
-        sentenceHtml = correctSentence.replace(re, `<span class="px-2.5 py-0.5 rounded-xl bg-indigo-500/30 border border-indigo-400 text-indigo-200 font-mono font-black shadow-inner">$1</span>`);
+        sentenceHtml = correctSentence.replace(re, `<span class="tf-keyword-plaque font-mono">$1</span>`);
       }
 
       const latencyHtml = (typeof state.lastResponseLatencyMs === 'number' && state.lastResponseLatencyMs > 0 && state.lastResponseLatencyMs < 30000)
@@ -68431,10 +68504,10 @@
                 <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 <span>Escuchar modelo</span>
               </button>
-              <button onclick="speakText('${correctEsc}', 0.65)" class="px-3 py-1.5 rounded-xl tf-btn-secondary text-xs font-semibold flex items-center gap-1.5" title="Reproducir modelo a 0.65x">
+              <button onclick="speakText('${correctEsc}', 0.65)" class="px-3 py-1.5 rounded-xl tf-btn-ghost text-xs font-semibold flex items-center gap-1.5" title="Reproducir modelo a 0.65x">
                 <span>Lento (0.65x)</span>
               </button>
-              <button id="btn-play-user-audio" onclick="togglePlayUserAudio()" title="${state.lastUserAudioUrl ? 'Escuchar grabación real de tu voz' : 'Sin grabación local disponible en modo sin conexión'}" class="px-3 py-1.5 rounded-xl tf-btn-secondary text-xs font-semibold flex items-center gap-1.5 ${state.lastUserAudioUrl ? '' : 'opacity-45 cursor-not-allowed'}" ${state.lastUserAudioUrl ? '' : 'disabled'}>
+              <button id="btn-play-user-audio" onclick="togglePlayUserAudio()" title="${state.lastUserAudioUrl ? 'Escuchar grabación real de tu voz' : 'Sin grabación local disponible en modo sin conexión'}" class="px-3 py-1.5 rounded-xl tf-btn-voice text-xs font-bold flex items-center gap-1.5 ${state.lastUserAudioUrl ? '' : 'opacity-45 cursor-not-allowed'}" ${state.lastUserAudioUrl ? '' : 'disabled'}>
                 <span id="user-audio-icon" class="inline-flex"><svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span id="user-audio-label">Escuchar mi pronunciación</span>
               </button>
             </div>
@@ -68536,7 +68609,7 @@
                       <button id="btn-play-word-audio-${idx}" onclick="playSingleWordAudio(${idx}, '${escapeJs(ex ? ex.id : '')}', '${escapeJs(expected)}')"
                         ${hasValidWordTake(idx, ex ? ex.id : '', expected) ? '' : 'disabled'}
                         title="Escuchar tu pronunciación aislada de esta palabra"
-                        class="px-2.5 py-1.5 rounded-lg tf-btn-secondary text-xs font-semibold flex items-center gap-1.5 ${hasValidWordTake(idx, ex ? ex.id : '', expected) ? '' : 'opacity-40 cursor-not-allowed'}">
+                        class="px-2.5 py-1.5 rounded-lg tf-btn-voice text-xs font-bold flex items-center gap-1.5 ${hasValidWordTake(idx, ex ? ex.id : '', expected) ? '' : 'opacity-40 cursor-not-allowed'}">
                         <span>Mi voz</span>
                       </button>
                       <button onclick="speakText('${escapeJs(expected)}')"
@@ -68649,8 +68722,9 @@
             ${(navFn && isTestEnv()) ? `<button onclick="${navFn}(-1)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-400 hover:text-slate-200 transition">← Back</button>` : ''}
 
             <button id="mic-btn" onclick="recordWithMicrophone('${ex.id}', '${target}', '${cardId || ''}')"
-              class="px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-rose-600/30 flex items-center gap-2.5 transition transform hover:scale-105 active:scale-95">
-              <span class="text-lg sm:text-xl">🎙️</span><span id="mic-label">${hasSpoken ? 'Re-record' : 'Tap to speak'}</span>
+              class="px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl tf-btn-record font-extrabold text-sm sm:text-base flex items-center gap-2.5 transform hover:scale-[1.03] active:scale-95">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <span id="mic-label">${hasSpoken ? 'Re-record' : 'Tap to speak'}</span>
             </button>
 
             ${(isFreeSlotStage && hasSpoken && navFn) ? `
