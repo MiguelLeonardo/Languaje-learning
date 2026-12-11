@@ -62,11 +62,10 @@ jobs:
           TARGET_DIR: ${{ steps.meta.outputs.target_dir }}
           BASE_URL: ${{ steps.meta.outputs.base_url }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           rm -rf /tmp/gh-pages-work
           git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/gh-pages-work
+          git -C /tmp/gh-pages-work config user.name "github-actions[bot]"
+          git -C /tmp/gh-pages-work config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           touch /tmp/gh-pages-work/.nojekyll
 
