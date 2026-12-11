@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#1b5fb0" />
   <meta name="description" content="TalkFlow — Practica inglés hablando en voz alta con shadowing, repaso espaciado y conversaciones con IA." />
   <title>TalkFlow — Aprende Inglés Hablando</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
-    window.TALKFLOW_APP_BUILD = '2026.12.10-mic2';
+    window.TALKFLOW_APP_BUILD = '2026.12.10-ui1';
     // Optional public Sentry DSN & App Check reCAPTCHA v3 site key (configured in Phase D)
     window.TALKFLOW_SENTRY_DSN = window.TALKFLOW_SENTRY_DSN || '';
     window.TALKFLOW_APP_CHECK_SITE_KEY = window.TALKFLOW_APP_CHECK_SITE_KEY || '';
@@ -45,61 +48,216 @@
     }
   </script>
   <style>
+    :root {
+      --tf-canvas: #08172b;
+      --tf-surface: #0e2240;
+      --tf-surface-raised: #153056;
+      --tf-surface-hover: #1b3d6d;
+      --tf-border: rgba(116, 185, 240, 0.18);
+      --tf-border-strong: rgba(116, 185, 240, 0.34);
+      --tf-royal: #1b5fb0;
+      --tf-royal-hover: #2270cc;
+      --tf-sky: #74b9f0;
+      --tf-sky-soft: #b8dcfa;
+      --tf-ink: #f2f8ff;
+      --tf-ink-muted: #9bc0e4;
+      --tf-ink-subtle: #6e99c4;
+      --tf-green: #3f9d6b;
+      --tf-green-soft: #6fd19c;
+      --tf-crimson: #c72b52;
+      --tf-crimson-soft: #f27996;
+      --tf-plaque: #e8f4fe;
+      --tf-plaque-ink: #183a68;
+      --tf-shadow: 0 10px 28px -10px rgba(3, 10, 24, 0.65);
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--tf-canvas);
+      color: var(--tf-ink);
+      color-scheme: dark;
+    }
+
+    body {
+      background: radial-gradient(1200px 680px at 85% -10%, rgba(27, 95, 176, 0.26), transparent 62%),
+                  radial-gradient(900px 540px at 10% 100%, rgba(63, 157, 107, 0.10), transparent 58%),
+                  var(--tf-canvas);
+      color: var(--tf-ink);
+      caret-color: var(--tf-sky);
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    ::selection {
+      background: rgba(116, 185, 240, 0.32);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--tf-sky);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--tf-canvas); }
+    ::-webkit-scrollbar-thumb { background: rgba(116, 185, 240, 0.24); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(116, 185, 240, 0.42); }
+
+    .tabular-nums, #stat-score, #stat-due, #setup-count-pill, #scenario-count-badge {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tf-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Brand surface & token harmonization across dynamically rendered views */
+    .bg-slate-950 { background-color: var(--tf-canvas) !important; }
+    .bg-slate-950\/90 { background-color: rgba(8, 23, 43, 0.92) !important; }
+    .bg-slate-950\/85 { background-color: rgba(8, 23, 43, 0.88) !important; }
+    .bg-slate-950\/80 { background-color: rgba(8, 23, 43, 0.82) !important; }
+    .bg-slate-950\/75 { background-color: rgba(8, 23, 43, 0.78) !important; }
+    .bg-slate-950\/70 { background-color: rgba(11, 28, 52, 0.78) !important; }
+    .bg-slate-950\/60 { background-color: rgba(11, 28, 52, 0.68) !important; }
+    .bg-slate-950\/50 { background-color: rgba(11, 28, 52, 0.56) !important; }
+
+    .bg-slate-900 { background-color: var(--tf-surface) !important; }
+    .bg-slate-900\/80 { background-color: rgba(14, 34, 64, 0.88) !important; }
+    .bg-slate-900\/70 { background-color: rgba(14, 34, 64, 0.82) !important; }
+    .bg-slate-900\/60 { background-color: rgba(14, 34, 64, 0.74) !important; }
+    .bg-slate-800 { background-color: var(--tf-surface-raised) !important; }
+    .bg-slate-800\/80 { background-color: rgba(21, 48, 86, 0.86) !important; }
+    .hover\:bg-slate-800:hover { background-color: var(--tf-surface-raised) !important; }
+    .hover\:bg-slate-700:hover { background-color: var(--tf-surface-hover) !important; }
+
+    .border-slate-900,
+    .border-slate-800,
+    .border-slate-800\/90,
+    .border-slate-800\/80,
+    .border-slate-700,
+    .border-slate-700\/80 {
+      border-color: var(--tf-border) !important;
+    }
+
+    /* Replace generic gray text with blue-tinted secondary inks */
+    .text-slate-100 { color: var(--tf-ink) !important; }
+    .text-slate-200 { color: #dbeeff !important; }
+    .text-slate-300 { color: #bad7f5 !important; }
+    .text-slate-400 { color: var(--tf-ink-muted) !important; }
+    .text-slate-500 { color: var(--tf-ink-subtle) !important; }
+
+    /* Replace generic AI indigo/violet with TalkFlow Royal Blue + Sky */
+    .bg-indigo-600, .bg-violet-600 { background-color: var(--tf-royal) !important; }
+    .hover\:bg-indigo-500:hover, .hover\:bg-violet-500:hover { background-color: var(--tf-royal-hover) !important; }
+    .bg-indigo-600\/20, .bg-violet-600\/20 { background-color: rgba(27, 95, 176, 0.24) !important; }
+    .hover\:bg-indigo-600\/30:hover, .hover\:bg-violet-600\/30:hover { background-color: rgba(27, 95, 176, 0.38) !important; }
+    .bg-indigo-500\/20, .bg-indigo-500\/15, .bg-indigo-500\/10, .bg-violet-500\/15 {
+      background-color: rgba(116, 185, 240, 0.16) !important;
+    }
+    .border-indigo-500\/40, .border-indigo-500\/30, .border-indigo-500\/25, .border-indigo-400,
+    .border-violet-500\/40, .border-violet-500\/35 {
+      border-color: var(--tf-border-strong) !important;
+    }
+    .text-indigo-200, .text-violet-200 { color: #d6ecff !important; }
+    .text-indigo-300, .text-violet-300 { color: var(--tf-sky) !important; }
+    .text-indigo-400 { color: var(--tf-sky) !important; }
+    .from-indigo-600, .from-violet-600 { --tw-gradient-from: #1b5fb0 !important; --tw-gradient-to: #164d91 !important; }
+    .to-violet-600, .to-indigo-600 { --tw-gradient-to: #164d91 !important; }
+    .hover\:from-indigo-500:hover, .hover\:from-violet-500:hover { --tw-gradient-from: #2270cc !important; }
+    .hover\:to-violet-500:hover, .hover\:to-indigo-500:hover { --tw-gradient-to: #1b5fb0 !important; }
+    .shadow-indigo-600\/30, .shadow-indigo-600\/25 { box-shadow: var(--tf-shadow) !important; }
+
+    /* Harmonize emerald & rose to Macaw Leaf Green & Macaw Crimson */
+    .bg-emerald-600 { background-color: var(--tf-green) !important; }
+    .bg-emerald-600\/20, .bg-emerald-500\/15 { background-color: rgba(63, 157, 107, 0.18) !important; }
+    .border-emerald-500\/35, .border-emerald-400 { border-color: rgba(111, 209, 156, 0.42) !important; }
+    .text-emerald-400, .text-emerald-300, .text-emerald-200 { color: var(--tf-green-soft) !important; }
+    .bg-rose-600 { background-color: var(--tf-crimson) !important; }
+    .border-rose-400 { border-color: rgba(242, 121, 150, 0.48) !important; }
+
+    .tf-card {
+      background: var(--tf-surface);
+      border: 1px solid var(--tf-border);
+      box-shadow: var(--tf-shadow);
+    }
+
+    .tf-btn-primary {
+      background-color: var(--tf-royal);
+      color: #ffffff;
+      border: 1px solid rgba(116, 185, 240, 0.35);
+      box-shadow: 0 8px 20px -8px rgba(10, 32, 68, 0.75);
+      transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
+    }
+    .tf-btn-primary:hover {
+      background-color: var(--tf-royal-hover);
+      border-color: rgba(184, 220, 250, 0.55);
+    }
+    .tf-btn-primary:active { transform: translateY(1px); }
+
     @keyframes pulse-ring {
-      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
-      70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(244, 63, 94, 0); }
-      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+      0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199, 43, 82, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(199, 43, 82, 0); }
+      100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(199, 43, 82, 0); }
     }
     .recording-pulse { animation: pulse-ring 1.5s infinite; }
+
     .tap-word {
       display: inline-block;
-      padding: 1px 4px;
+      padding: 1px 5px;
       margin: 0 1px;
       border-radius: 6px;
-      border-bottom: 1.5px dashed rgba(129, 140, 248, 0.55);
+      border-bottom: 1.5px dashed rgba(116, 185, 240, 0.58);
+      text-underline-offset: 4px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
     .tap-word:hover {
-      background: rgba(99, 102, 241, 0.22);
-      color: #e0e7ff;
-      border-bottom-color: #818cf8;
+      background: rgba(116, 185, 240, 0.20);
+      color: #ffffff;
+      border-bottom-color: var(--tf-sky);
       transform: translateY(-1px);
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-  <!-- Clean Consumer Header -->
-  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+<body class="antialiased min-h-screen flex flex-col">
+  <!-- Brand Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
       <div id="brand-logo" class="flex items-center gap-3 select-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center font-bold text-lg shadow-md shadow-indigo-600/25">
-          🎙️
-        </div>
-        <div>
-          <span class="font-bold text-base tracking-tight text-white">TalkFlow</span>
-          <span class="hidden text-xs text-slate-400 ml-2">Inglés conversacional paso a paso</span>
+        <img src="./icons/logo-mark.png" alt="TalkFlow" width="38" height="38" class="w-9 h-9 rounded-xl object-cover ring-1 ring-sky-300/35 shadow-md" />
+        <div class="flex flex-col leading-tight">
+          <span class="font-extrabold text-base tracking-tight text-white">TalkFlow</span>
+          <span class="hidden sm:inline text-[11px] font-medium text-slate-400">Speaking &amp; Articulation Coach</span>
         </div>
       </div>
 
-      <!-- Clean Learner Progress, Navigation & Account -->
+      <!-- Learner Progress, Navigation & Account -->
       <div class="flex items-center gap-2 text-xs">
-        <button id="nav-catalog-btn" onclick="goToCatalogView()" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-200 transition flex items-center gap-1.5 font-medium" title="Browse topics and modules">
-          <span>🧭</span>
+        <button id="nav-catalog-btn" onclick="goToCatalogView()" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-200 transition flex items-center gap-1.5 font-semibold" title="Browse topics and modules">
+          <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span class="hidden sm:inline">Topics</span>
         </button>
-        <button onclick="openVocabBankModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-amber-200 transition flex items-center gap-1.5 font-medium" title="Explore idioms and phrasal verbs">
-          <span>📚</span>
+        <button onclick="openVocabBankModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition flex items-center gap-1.5 font-semibold" title="Explore idioms and phrasal verbs">
+          <svg class="tf-icon text-sky-300" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           <span class="hidden sm:inline">Idioms</span>
         </button>
         <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-1.5" title="Average pronunciation accuracy">
-          <span class="text-emerald-400">🎯</span>
+          <svg class="tf-icon text-emerald-400" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
           <span class="text-slate-400 hidden sm:inline">Accuracy</span>
-          <span id="stat-score" class="font-semibold text-white">0%</span>
+          <span id="stat-score" class="font-bold text-white tabular-nums">0%</span>
         </div>
         <button id="nav-account-btn" onclick="toggleKeysModal(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5" title="Cuenta, nivel y ajustes de voz">
           <span id="nav-tier-badge" class="hidden sm:inline text-[11px] font-semibold text-indigo-300">Invitado</span>
-          <span>⚙️</span>
+          <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
@@ -166,7 +324,7 @@
     <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl my-8">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h2 class="font-bold text-base text-white">⚙️ Ajustes de Voz y Cuenta Cloud</h2>
+          <h2 class="font-bold text-base text-white">Ajustes de Voz y Cuenta Cloud</h2>
           <p class="text-xs text-slate-400">La app funciona gratis por defecto. Opcionalmente conecta tus servicios de Google Cloud o voces neurales.</p>
         </div>
         <button onclick="toggleKeysModal(false)" class="text-slate-400 hover:text-white text-sm w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">✕</button>
@@ -188,8 +346,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-900">
             <span id="account-quota-text" class="text-[11px] text-slate-400">Conversaciones IA hoy: 0 / 2</span>
             <div class="flex items-center gap-2">
-              <button id="btn-google-signin" type="button" onclick="handleGoogleSignIn()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
-                🔐 Guardar progreso con Google
+              <button id="btn-google-signin" type="button" onclick="handleGoogleSignIn()" class="px-3.5 py-1.5 rounded-xl tf-btn-primary font-semibold">
+                Guardar progreso con Google
               </button>
               <button id="btn-signout" type="button" onclick="handleSignOut()" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition">
                 Cerrar sesión
@@ -198,7 +356,7 @@
           </div>
           <div id="account-auth-msg" class="hidden text-[11px] text-amber-300"></div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-            <span>Versión <code id="settings-app-build" class="text-slate-300">2026.12.10-mic2</code></span>
+            <span>Versión <code id="settings-app-build" class="text-slate-300">2026.12.10-ui1</code></span>
             <a href="./privacy.html" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">Política de Privacidad</a>
           </div>
         </div>
@@ -271,10 +429,10 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="testSpeakerVoice()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">
-            🔊 Probar voz
+            Probar voz
           </button>
           <button onclick="diagnoseMicrophone()" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/35 text-emerald-200 font-semibold">
-            🩺 Diagnosticar micrófono
+            Diagnosticar micrófono
           </button>
         </div>
         <div class="flex gap-2">
@@ -290,8 +448,7 @@
     <div class="bg-slate-900 border border-violet-500/40 rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl my-8">
       <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-violet-300">✨ Crea tu Propio Escenario (Solo Local)</span>
-          <h2 class="font-bold text-lg text-white mt-0.5">Diseña una situación real a tu medida</h2>
+          <h2 class="font-bold text-lg text-white">Diseña una situación real a tu medida</h2>
           <p class="text-xs text-slate-400 mt-0.5">Genera 5 expresiones clave, práctica progresiva y conversación en 2 etapas adaptada a tu contexto.</p>
         </div>
         <button onclick="closeCustomScenarioModal()" class="text-slate-400 hover:text-white text-sm w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">✕</button>
@@ -359,8 +516,8 @@
 
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800 text-xs">
         <button onclick="closeCustomScenarioModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">Cancelar</button>
-        <button id="btn-generate-custom-scen" onclick="generateAndLaunchCustomScenario()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold shadow-lg flex items-center gap-2 transition">
-          <span>✨</span><span>Generar y Practicar</span><span>→</span>
+        <button id="btn-generate-custom-scen" onclick="generateAndLaunchCustomScenario()" class="px-5 py-2.5 rounded-xl tf-btn-primary font-bold flex items-center gap-2">
+          <span>Generar y Practicar</span><span>→</span>
         </button>
       </div>
     </div>
@@ -371,8 +528,7 @@
     <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-5 border-b border-slate-800 flex items-start justify-between gap-3 shrink-0">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📚 Banco de Contenido y Vocabulario</span>
-          <h2 class="font-bold text-lg text-white mt-0.5">Modismos, Phrasal Verbs y Palabras Consultadas</h2>
+          <h2 class="font-bold text-lg text-white">Modismos, Phrasal Verbs y Palabras Consultadas</h2>
           <p id="vocab-bank-subtitle" class="text-xs text-slate-400 mt-0.5">Explora y practica expresiones clave de todos los módulos.</p>
         </div>
         <button onclick="closeVocabBankModal()" class="text-slate-400 hover:text-white text-sm w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">✕</button>
@@ -381,9 +537,9 @@
       <div class="p-4 border-b border-slate-800/80 bg-slate-950/50 space-y-3 shrink-0">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <button onclick="setVocabBankFilter('all')" data-vfilter="all" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Todos</button>
-          <button onclick="setVocabBankFilter('idiom')" data-vfilter="idiom" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">✨ Modismos</button>
-          <button onclick="setVocabBankFilter('phrasal_verb')" data-vfilter="phrasal_verb" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">🔗 Phrasal Verbs</button>
-          <button onclick="setVocabBankFilter('consulted')" data-vfilter="consulted" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">🔍 Consultadas</button>
+          <button onclick="setVocabBankFilter('idiom')" data-vfilter="idiom" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Modismos</button>
+          <button onclick="setVocabBankFilter('phrasal_verb')" data-vfilter="phrasal_verb" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Phrasal Verbs</button>
+          <button onclick="setVocabBankFilter('consulted')" data-vfilter="consulted" class="vfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Consultadas</button>
           <select id="vocab-bank-cefr" onchange="renderVocabBankList()" class="ml-auto px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs">
             <option value="ALL">Todos los niveles</option>
             <option value="A1">A1</option><option value="A2">A2</option>
@@ -402,58 +558,64 @@
   <div class="max-w-[1440px] mx-auto w-full flex-1 px-3 sm:px-6 py-3 flex flex-col">
     <!-- VIEW 1: Setup Screen -->
     <section id="view-setup" class="space-y-5 max-w-6xl mx-auto w-full">
-      <div class="bg-slate-900/80 border border-slate-800/90 rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Choose Language, Level & Topic</h1>
+      <div class="tf-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="./icons/logo-mark.png" alt="TalkFlow" width="52" height="52" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover ring-1 ring-sky-300/35 shadow-md shrink-0" />
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Choose Language, Level &amp; Topic</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Entrena memoria muscular y articulación con shadowing y fill-the-gap en voz alta.</p>
+          </div>
         </div>
         <div class="hidden items-center gap-2 shrink-0">
           <span id="current-filter-badge" class="px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">All levels</span>
         </div>
       </div>
 
-      <!-- Selector 1: Practice Language -->
-      <div class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 space-y-3">
+      <!-- Selector: Practice Language -->
+      <div class="tf-card rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Practice Language</h2>
-          <span id="lang-badge" class="text-xs text-indigo-300 font-medium">English (US)</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Practice Language</h2>
+          <span id="lang-badge" class="text-xs text-indigo-300 font-semibold">English (US)</span>
         </div>
         <div id="lang-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold"></div>
       </div>
 
-      <!-- Selector 2: CEFR Level -->
-      <div class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 space-y-3">
+      <!-- Selector: CEFR Level -->
+      <div class="tf-card rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. CEFR Level</h2>
-          <span id="band-badge" class="text-xs text-indigo-300 font-medium">All</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">CEFR Level</h2>
+          <span id="band-badge" class="text-xs text-indigo-300 font-semibold">All</span>
         </div>
         <div id="cefr-buttons" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs font-semibold"></div>
       </div>
 
-      <!-- Selector 3: Topic -->
-      <div class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 space-y-3">
+      <!-- Selector: Topic -->
+      <div class="tf-card rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">3. Topic</h2>
-          <span id="module-badge" class="text-xs text-indigo-300 font-medium">All</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Topic</h2>
+          <span id="module-badge" class="text-xs text-indigo-300 font-semibold">All</span>
         </div>
         <div id="module-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 text-xs"></div>
       </div>
 
-      <!-- Landing CTA + Landing-only Create Scenario & Review actions -->
-      <div class="bg-gradient-to-r from-indigo-950/60 via-slate-900 to-violet-950/60 border border-indigo-500/40 rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <!-- Landing CTA + Create Scenario & Review actions -->
+      <div class="tf-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-          <button onclick="openCustomScenarioModal()" class="px-4 py-2.5 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/35 text-violet-200 text-xs font-bold flex items-center gap-1.5 transition">
-            <span>✨</span><span>Create Scenario</span>
+          <button onclick="openCustomScenarioModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-indigo-500/30 text-indigo-200 text-xs font-semibold flex items-center gap-2 transition">
+            <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Create Scenario</span>
           </button>
-          <button onclick="openSrsView()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
-            <span>🔖</span><span>Review</span>
-            <span id="stat-due" class="font-semibold px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300">0</span>
+          <button onclick="openSrsView()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-2 transition">
+            <svg class="tf-icon text-emerald-400" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Review</span>
+            <span id="stat-due" class="font-semibold px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 tabular-nums">0</span>
           </button>
         </div>
         <button onclick="goToCatalogView()"
-          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-extrabold text-sm shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2 transition transform hover:scale-[1.02] active:scale-95">
+          class="w-full sm:w-auto px-7 py-3.5 rounded-xl tf-btn-primary font-bold text-sm flex items-center justify-center gap-2.5">
           <span>View Modules</span>
-          <span id="setup-count-pill" class="px-2 py-0.5 rounded-lg bg-white/20 text-xs font-mono">384</span>
-          <span>→</span>
+          <span id="setup-count-pill" class="px-2 py-0.5 rounded-md bg-white/15 text-xs font-mono tabular-nums">384</span>
+          <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
     </section>
@@ -471,11 +633,13 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="openCustomScenarioModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition">
-            <span>✨</span><span>Create Scenario</span>
+          <button onclick="openCustomScenarioModal()" class="px-4 py-2 rounded-xl tf-btn-primary text-xs font-semibold flex items-center gap-1.5">
+            <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Create Scenario</span>
           </button>
-          <button onclick="openSrsView()" class="px-3.5 py-2 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
-            <span>🔖</span><span>Review</span>
+          <button onclick="openSrsView()" class="px-3.5 py-2 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="tf-icon text-emerald-400" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Review</span>
           </button>
           <div class="flex items-center gap-1.5 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5">
             <span id="scenario-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-mono font-bold">384</span>
@@ -487,12 +651,13 @@
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <button onclick="setCatalogStatusFilter('all')" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">All</button>
-          <button onclick="setCatalogStatusFilter('pending')" data-cfilter="pending" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">🆕 Pending</button>
-          <button onclick="setCatalogStatusFilter('in_progress')" data-cfilter="in_progress" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">🟡 In Progress</button>
-          <button onclick="setCatalogStatusFilter('mastered')" data-cfilter="mastered" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">✅ Mastered</button>
+          <button onclick="setCatalogStatusFilter('pending')" data-cfilter="pending" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Pending</button>
+          <button onclick="setCatalogStatusFilter('in_progress')" data-cfilter="in_progress" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">In Progress</button>
+          <button onclick="setCatalogStatusFilter('mastered')" data-cfilter="mastered" class="cfilter-btn px-3 py-1.5 rounded-xl font-semibold border transition">Mastered</button>
         </div>
-        <button onclick="openVocabBankModal()" class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-amber-200 font-semibold transition flex items-center gap-1.5">
-          <span>📚</span><span>Idiom Bank (554+)</span>
+        <button onclick="openVocabBankModal()" class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sky-200 font-semibold transition flex items-center gap-1.5">
+          <svg class="tf-icon text-sky-300" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Idiom Bank (554+)</span>
         </button>
       </div>
 
