@@ -1,0 +1,79 @@
+name: UI Branch Preview (HTTPS)
+
+on:
+  push:
+    branches:
+      - 'ui/**'
+      - 'preview/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: ui-preview-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  preview-https:
+    name: Validate & Publish HTTPS UI Preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify TalkFlow voice & security invariants
+        run: |
+          node scripts/check-voice-invariants.mjs
+          node scripts/test-voice-runtime.mjs
+
+      - name: Compute URL-safe branch slug
+        id: slug
+        run: |
+          RAW="${GITHUB_REF_NAME}"
+          SLUG=$(echo "$RAW" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
+          REPO="${GITHUB_REPOSITORY#*/}"
+          echo "pages_url=https://${OWNER}.github.io/${REPO}/preview/${SLUG}/" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy branch UI to GitHub Pages (HTTPS)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          destination_dir: preview/${{ steps.slug.outputs.slug }}
+          keep_files: true
+          commit_message: "chore(preview): publish UI preview for ${{ github.ref_name }} (${{ github.sha }})"
+
+      - name: Optional Firebase Hosting Preview Channel
+        id: firebase_preview
+        if: ${{ env.FIREBASE_SERVICE_ACCOUNT != '' }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID || 'shadowing-efcab' }}
+          channelId: ${{ steps.slug.outputs.slug }}
+          expires: 14d
+
+      - name: Publish Preview URLs to Job Summary
+        run: |
+          {
+            echo "## TalkFlow UI Preview Ready"
+            echo ""
+            echo "- **Branch:** \`${{ github.ref_name }}\`"
+            echo "- **HTTPS Preview (GitHub Pages):** ${{ steps.slug.outputs.pages_url }}"
+            if [ -n "${{ steps.firebase_preview.outputs.details_url }}" ]; then
+              echo "- **HTTPS Preview (Firebase Hosting):** ${{ steps.firebase_preview.outputs.details_url }}"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
